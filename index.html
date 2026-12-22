@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMSI DevOps - Multi-Repo Deployment</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 2rem; }
+    .card { max-width: 680px; margin: 2rem auto; background: #1e293b; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+    h1 { margin-top: 0; color: #38bdf8; }
+    .status { padding: 0.75rem 1rem; border-radius: 8px; background: #0f172a; margin-top: 1rem; font-family: monospace; }
+    .ok { color: #4ade80; }
+    .err { color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>EMSI DevOps — Multi-Repo Artifacts TP</h1>
+    <p>Frontend servi par <strong>Nginx</strong> (<code>frontend-repo</code>).</p>
+    <div id="backend-status" class="status">Vérification du backend...</div>
+    <div id="backend-info" class="status">Chargement des infos...</div>
+  </div>
+  <script>
+    fetch('/api/health')
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('backend-status').innerHTML =
+          '<span class="ok">Backend Health:</span> ' + JSON.stringify(d);
+      })
+      .catch(e => {
+        document.getElementById('backend-status').innerHTML =
+          '<span class="err">Backend unreachable:</span> ' + e.message;
+      });
+
+    fetch('/api/info')
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('backend-info').innerHTML =
+          '<span class="ok">Backend Info:</span> ' + JSON.stringify(d);
+      })
+      .catch(() => {
+        document.getElementById('backend-info').textContent = '';
+      });
+  </script>
+</body>
+</html>
